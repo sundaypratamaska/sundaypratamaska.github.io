@@ -1,465 +1,449 @@
 <!DOCTYPE html>
 <html class="scroll-smooth" lang="id">
- <head>
+<head>
+ <title>Sunday Pratamaska Maulidi // Independent Bug Hunter</title>
+
+<!-- SEO -->
+<meta name="description" content="Independent bug hunter yang fokus pada keamanan aplikasi web. Temuan terverifikasi, write-up, dan responsible disclosure."/>
+<meta name="theme-color" content="#0a0d12"/>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>
-   Sunday Pratamaska Maulidi // Security Researcher &amp; Bug Hunter
-  </title>
+  <title>Sunday Pratamaska Maulidi // Bug Hunter</title>
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com">
-  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
   <!-- Konfigurasi Tema Dark Terminal & Cyberpunk Minimalis -->
   <script>
-   tailwind.config = {             theme: {                 extend: {                     fontFamily: {                         sans: ['Inter', 'sans-serif'],                         mono: ['JetBrains Mono', 'monospace'],                     },                     colors: {                         terminal: {                             bg: '#0a0d12',                             card: '#11161f',                             border: '#1e2736',                             accent: '#10b981',                             accentHover: '#059669',                             cyan: '#06b6d4',                             muted: '#8b949e',                             text: '#e6edf3'                         }                     }                 }             }         }
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            terminal: {
+              bg: '#0a0d12',
+              card: '#11161f',
+              border: '#1e2736',
+              accent: '#10b981',
+              accentHover: '#059669',
+              cyan: '#06b6d4',
+              muted: '#8b949e',
+              text: '#e6edf3'
+            }
+          }
+        }
+      }
+    }
   </script>
   <style>
-   body {             background-color: #0a0d12;             color: #e6edf3;             background-image: radial-gradient(rgba(16, 185, 129, 0.06) 1px, transparent 0);             background-size: 28px 28px;         }         .glow-border:hover {             border-color: rgba(16, 185, 129, 0.45);             box-shadow: 0 0 20px rgba(16, 185, 129, 0.08);         }         .cursor-blink {             animation: blink 1s step-end infinite;         }         @keyframes blink {             50% { opacity: 0; }         }
+    body {
+      background-color: #0a0d12;
+      color: #e6edf3;
+      background-image: radial-gradient(rgba(16, 185, 129, 0.06) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+    .glow-border:hover {
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.08);
+    }
+    .cursor-blink {
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
   </style>
- </head>
- <body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
+
   <!-- 1) Navbar -->
   <header class="sticky top-0 z-40 border-b border-terminal-border bg-terminal-bg/85 backdrop-blur-md">
-   <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-    <a class="font-mono text-sm sm:text-base font-bold tracking-tight flex items-center gap-2 text-terminal-text" href="#">
-     <span class="text-terminal-accent">
-      \~/
-     </span>
-     <span>
-      sunday.sec
-     </span>
-     <span class="text-xs font-normal text-terminal-muted hidden sm:inline">
-      [Gray // Sunday]
-     </span>
-    </a>
-    <nav class="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm font-mono text-terminal-muted">
-     <a class="hover:text-terminal-accent transition-colors py-2" href="#focus">
-      ./focus
-     </a>
-     <a class="hover:text-terminal-accent transition-colors py-2" href="#tools">
-      ./tools
-     </a>
-     <a class="hover:text-terminal-accent transition-colors py-2" href="#findings">
-      ./findings
-     </a>
-    </nav>
-   </div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a class="font-mono text-sm sm:text-base font-bold tracking-tight flex items-center gap-2 text-terminal-text" href="#">
+        <span class="text-terminal-accent">\~/</span>
+        <span>sunday.sec</span>
+        <span class="text-xs font-normal text-terminal-muted hidden sm:inline">[Gray // Sunday]</span>
+      </a>
+      <nav class="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm font-mono text-terminal-muted">
+        <a class="hover:text-terminal-accent transition-colors py-2" href="#focus">./focus</a>
+        <a class="hover:text-terminal-accent transition-colors py-2" href="#tools">./tools</a>
+        <a class="hover:text-terminal-accent transition-colors py-2" href="#findings">./findings</a>
+      </nav>
+    </div>
   </header>
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20 space-y-24">
-   <!-- 2) Hero Section -->
-   <section class="space-y-6">
-    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 font-mono text-xs text-terminal-accent">
-     <span class="w-2 h-2 rounded-full bg-terminal-accent animate-pulse">
-     </span>
-     <span>
-      AVAILABLE FOR RESPONSIBLE DISCLOSURE &amp; WEB APP PENETRATION TESTING
-     </span>
-    </div>
-    <div class="space-y-3">
-     <p class="font-mono text-sm text-terminal-cyan">
-      $ whoami
-     </p>
-     <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
-      Sunday Pratamaska Maulidi
-     </h1>
-     <p class="font-mono text-base sm:text-lg text-terminal-muted">
-      Independent Bug Hunter
-      <span class="text-terminal-accent">
-       (Gray // Sunday)
-      </span>
-      <span class="cursor-blink text-terminal-accent">
-       _
-      </span>
-     </p>
-    </div>
-   
-<p class="text-terminal-muted max-w-2xl leading-relaxed text-sm sm:text-base">
-  Saya adalah
-  <strong class="text-terminal-text font-medium">
-    bug hunter independen
-  </strong>
-  yang mulai menekuni dunia bug bounty beberapa tahun lalu.
-  Setelah sempat berhenti sejenak, saya kembali dengan fokus
-  yang lebih terarah pada
-  <span class="font-mono text-xs text-terminal-accent">
-    keamanan aplikasi web
-  </span>
-  , sambil menempuh pendidikan formal di
-  <strong class="text-terminal-text font-medium">
-    Polibes
-  </strong>
-  agar teori dan praktik berjalan beriringan.
-  Prinsip kerja saya sederhana: setiap temuan harus dapat
-  direproduksi, dilaporkan secara terstruktur, dan diungkapkan
-  secara bertanggung jawab melalui
-  <em>responsible disclosure</em>.
-</p>
 
-    <!-- 4 Kartu Telemetry -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 font-mono">
-     <div class="p-4 rounded-xl bg-terminal-card border border-terminal-border">
-      <div class="text-[11px] text-terminal-muted">
-       VERIFIED_TARGET
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20 space-y-24">
+
+    <!-- 2) Hero Section -->
+    <section class="space-y-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 font-mono text-xs text-terminal-accent">
+        <span class="w-2 h-2 rounded-full bg-terminal-accent animate-pulse"></span>
+        <span>AVAILABLE FOR RESPONSIBLE DISCLOSURE &amp; WEB APP PENETRATION TESTING</span>
       </div>
-      <div class="text-sm sm:text-base font-semibold text-white mt-1.5">
-       Kolabopos.id
-      </div>
-     </div>
-     <div class="p-4 rounded-xl bg-terminal-card border border-terminal-border">
-      <div class="text-[11px] text-terminal-muted">
-       VALID_FINDINGS
-      </div>
-      <div class="text-sm sm:text-base font-semibold text-terminal-accent mt-1.5">
-       3 Reports (2 Crit)
-      </div>
-     </div>
-     <div class="p-4 rounded-xl bg-terminal-card border border-terminal-border">
-      <div class="text-[11px] text-terminal-muted">
-       PRIMARY_FOCUS
-      </div>
-      <div class="text-sm sm:text-base font-semibold text-white mt-1.5">
-       Web App Pentest
-      </div>
-     </div>
-     <div class="p-4 rounded-xl bg-terminal-card border border-terminal-border">
-      <div class="text-[11px] text-terminal-muted">
-       DISCLOSURE_ETHICS
-      </div>
-      <div class="text-sm sm:text-base font-semibold text-terminal-cyan mt-1.5">
-       100% Responsible
-      </div>
-     </div>
-    </div>
-    <div class="flex flex-wrap gap-3 pt-2 font-mono text-xs sm:text-sm">
-     <a class="px-5 py-3 rounded-xl bg-terminal-accent text-terminal-bg font-semibold hover:bg-terminal-accentHover transition-colors" href="#findings">
-      Lihat Temuan &amp; Write-ups
-     </a>
-     <a class="px-5 py-3 rounded-xl bg-terminal-card border border-terminal-border text-terminal-text hover:border-terminal-accent/50 transition-colors" href="#contact">
-      Hubungi / Disclosure
-     </a>
-    </div>
-   </section>
-   <!-- 3) Section 01: Focus Areas & Fundamentals -->
-   <section class="space-y-6" id="focus">
-    <div class="flex items-center gap-3 font-mono">
-     <span class="text-terminal-accent text-sm">
-      01.
-     </span>
-     <h2 class="text-xl sm:text-2xl font-bold text-white">
-      Focus Areas &amp; Fundamentals
-     </h2>
-     <div class="h-px bg-terminal-border flex-1">
-     </div>
-    </div>
-    <div class="grid md:grid-cols-3 gap-5">
-     <!-- Primary Track -->
-     <div class="p-6 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all space-y-3">
-      <div class="flex items-center justify-between font-mono text-xs">
-       <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-terminal-accent border border-emerald-500/20">
-        Primary Track
-       </span>
-       <span class="text-terminal-muted">
-        [01]
-       </span>
-      </div>
-      <h3 class="text-lg font-semibold text-white">
-       Web Application Penetration Testing
-      </h3>
-      <p class="text-sm text-terminal-muted leading-relaxed">
-       Pengujian keamanan aplikasi web secara manual melalui intersepsi HTTP request, analisis otorisasi &amp; kontrol akses (IDOR / privilege escalation), validasi unggahan berkas, serta eksploitasi XSS dan HTML Injection.
-      </p>
-     </div>
-     <!-- Foundation 1 -->
-     <div class="p-6 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all space-y-3">
-      <div class="flex items-center justify-between font-mono text-xs">
-       <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 text-terminal-cyan border border-cyan-500/20">
-        Foundation
-       </span>
-       <span class="text-terminal-muted">
-        [02]
-       </span>
-      </div>
-      <h3 class="text-lg font-semibold text-white">
-       Basic Computer Networking
-      </h3>
-      <p class="text-sm text-terminal-muted leading-relaxed">
-       Mempelajari fondasi arsitektur jaringan komputer, model OSI/TCP-IP, protokol HTTP/HTTPS, DNS, port scanning, serta analisis lalu lintas jaringan untuk memetakan permukaan serangan infrastruktur.
-      </p>
-     </div>
-     <!-- Foundation 2 -->
-     <div class="p-6 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all space-y-3">
-      <div class="flex items-center justify-between font-mono text-xs">
-       <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 text-terminal-cyan border border-cyan-500/20">
-        Foundation
-       </span>
-       <span class="text-terminal-muted">
-        [03]
-       </span>
-      </div>
-      <h3 class="text-lg font-semibold text-white">
-       Basic Linux Operating System
-      </h3>
-      <p class="text-sm text-terminal-muted leading-relaxed">
-       Penguasaan lingkungan baris perintah (CLI) Linux, manajemen hak akses berkas (
-       <em>
-        file permissions
-       </em>
-       ), manajemen proses, pemrosesan teks, serta pengoperasian utilitas keamanan di environment Linux.
-      </p>
-     </div>
-    </div>
-   </section>
-   <!-- 4) Section 02: Arsenal & Daily Tools -->
-   <section class="space-y-6" id="tools">
-    <div class="flex items-center gap-3 font-mono">
-     <span class="text-terminal-accent text-sm">
-      02.
-     </span>
-     <h2 class="text-xl sm:text-2xl font-bold text-white">
-      Arsenal &amp; Daily Tools
-     </h2>
-     <div class="h-px bg-terminal-border flex-1">
-     </div>
-    </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono">
-     <div class="p-5 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all space-y-2.5">
-      <div class="text-terminal-accent text-xs font-semibold">
-       PROXY // INTERCEPT
-      </div>
-      <div class="text-base font-bold text-white">
-       Burp Suite
-      </div>
-      <p class="text-xs text-terminal-muted font-sans leading-relaxed">
-       Intersepsi, manipulasi parameter request (Repeater), analisis session token, dan pengujian bypass kontrol akses.
-      </p>
-     </div>
-     <div class="p-5 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all space-y-2.5">
-      <div class="text-terminal-cyan text-xs font-semibold">
-       OAST // CALLBACK
-      </div>
-      <div class="text-base font-bold text-white break-all">
-       app.httpcollaborator.com
-      </div>
-      <p class="text-xs text-terminal-muted font-sans leading-relaxed">
-       Listener eksternal untuk validasi interaksi
-       <em>
-        Out-of-Band
-       </em>
-       , pembuktian PoC XSS lintas sesi, dan DNS/HTTP callback.
-      </p>
-     </div>
-     <div class="p-5 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all space-y-2.5">
-      <div class="text-terminal-accent text-xs font-semibold">
-       RECON // NETWORK
-      </div>
-      <div class="text-base font-bold text-white">
-       Nmap
-      </div>
-      <p class="text-xs text-terminal-muted font-sans leading-relaxed">
-       Pemetaan host aktif, enumerasi port terbuka, identifikasi versi layanan jaringan, dan pemindaian kerentanan dasar.
-      </p>
-     </div>
-     <div class="p-5 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all space-y-2.5">
-      <div class="text-terminal-cyan text-xs font-semibold">
-       RECON // ASSET
-      </div>
-      <div class="text-base font-bold text-white">
-       Subfinder
-      </div>
-      <p class="text-xs text-terminal-muted font-sans leading-relaxed">
-       Enumerasi subdomain pasif secara cepat untuk memetakan ruang lingkup aset (
-       <em>
-        attack surface
-       </em>
-       ) target aplikasi web.
-      </p>
-     </div>
-    </div>
-   </section>
-   <!-- 5) Section 03: Verified Disclosure & Write-ups -->
-   <section class="space-y-6" id="findings">
-    <div class="flex items-center gap-3 font-mono">
-     <span class="text-terminal-accent text-sm">
-      03.
-     </span>
-     <h2 class="text-xl sm:text-2xl font-bold text-white">
-      Verified Disclosure &amp; Write-ups
-     </h2>
-     <div class="h-px bg-terminal-border flex-1">
-     </div>
-    </div>
-    <!-- Hall of Fame Card -->
-    <div class="p-6 rounded-xl bg-terminal-card border border-emerald-500/30 space-y-3 shadow-lg shadow-emerald-950/10">
-     <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-       <div class="font-mono text-xs text-terminal-accent">
-        HALL OF FAME // VERIFIED DISCLOSURE
-       </div>
-       <h3 class="text-xl font-bold text-white mt-1">
-        Kolabopos.id
-       </h3>
-      </div>
-      <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/15 text-terminal-accent border border-emerald-500/30">
-       Status: Patched &amp; Resolved
-      </span>
-     </div>
-     <p class="text-sm text-terminal-muted leading-relaxed">
-      Mengidentifikasi dan melaporkan 3 kerentanan keamanan valid secara bertanggung jawab kepada tim KolaboPOS (termasuk 2 temuan berdampak
-      <em>
-       Critical Account Takeover
-      </em>
-      yang telah berhasil ditambal dan diverifikasi).
-     </p>
-    </div>
-    <!-- 3 Kartu Temuan -->
-    <div class="grid md:grid-cols-3 gap-5">
-     <!-- Temuan 1 -->
-     <article class="p-5 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all flex flex-col justify-between space-y-5">
       <div class="space-y-3">
-       <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
-        <span class="px-2.5 py-0.5 rounded-md bg-red-500/15 text-red-400 border border-red-500/30 font-semibold">
-         CRITICAL &bull; CVSS 9.8
-        </span>
-        <span class="text-terminal-muted">
-         CWE-639
-        </span>
-       </div>
-       <h3 class="text-base font-bold text-white leading-snug">
-        IDOR Leading to Full Account Takeover
-       </h3>
-       <p class="text-xs text-terminal-muted leading-relaxed">
-        Manipulasi parameter ID pada mekanisme pembaruan profil memungkinkan pengubahan alamat email akun pengguna lain tanpa interaksi korban (0-click), berujung pada pengambilalihan akun penuh.
-       </p>
+        <p class="font-mono text-sm text-terminal-cyan">$ whoami</p>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">Sunday Pratamaska Maulidi</h1>
+        <p class="font-mono text-base sm:text-lg text-terminal-muted">
+          Independent Bug Hunter
+          <span class="text-terminal-accent">(Gray // Sunday)</span>
+          <span class="cursor-blink text-terminal-accent">_</span>
+        </p>
       </div>
-      <button class="w-full py-2.5 px-3 rounded-lg bg-terminal-bg border border-terminal-border hover:border-terminal-accent text-xs font-mono text-terminal-accent transition-colors cursor-pointer" onclick="openWriteupModal(0)">
-       Analisis Teknis &rarr;
-      </button>
-     </article>
-     <!-- Temuan 2 -->
-     <article class="p-5 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all flex flex-col justify-between space-y-5">
-      <div class="space-y-3">
-       <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
-        <span class="px-2.5 py-0.5 rounded-md bg-red-500/15 text-red-400 border border-red-500/30 font-semibold">
-         CRITICAL &bull; CVSS 9.6
-        </span>
-        <span class="text-terminal-muted">
-         CWE-79 / CWE-284
-        </span>
-       </div>
-       <h3 class="text-base font-bold text-white leading-snug">
-        Stored XSS via SVG Upload Chained to ATO
-       </h3>
-       <p class="text-xs text-terminal-muted leading-relaxed">
-        Kurangnya sanitasi struktur XML pada unggahan berkas SVG memungkinkan eksekusi JavaScript di konteks domain utama, membaca token sesi korban, dan mengubah kredensial akun secara otomatis.
-       </p>
+
+      <p class="text-terminal-muted max-w-2xl leading-relaxed text-sm sm:text-base">
+        Saya adalah
+        <strong class="text-terminal-text font-medium">bug hunter independen</strong>
+        yang mulai menekuni dunia bug bounty beberapa tahun lalu.
+        Setelah sempat berhenti cukup lama, saya kembali dengan fokus
+        yang lebih terarah pada
+        <span class="font-mono text-xs text-terminal-accent">keamanan aplikasi web</span>,
+        sambil menempuh pendidikan formal di
+        <strong class="text-terminal-text font-medium">UDINUS Salatiga</strong>.
+        Prinsip saya: setiap temuan harus dapat
+        direproduksi, dilaporkan secara terstruktur, dan diungkapkan
+        secara bertanggung jawab melalui
+        <em>responsible disclosure</em>.
+      </p>
+
+      <!-- 4 Kartu Telemetry -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 font-mono">
+        <div class="p-4 rounded-xl bg-terminal-card border border-terminal-border">
+          <div class="text-[11px] text-terminal-muted">VERIFIED_TARGET</div>
+          <div class="text-sm sm:text-base font-semibold text-white mt-1.5">K********.id</div>
+        </div>
+        <div class="p-4 rounded-xl bg-terminal-card border border-terminal-border">
+          <div class="text-[11px] text-terminal-muted">VALID_FINDINGS</div>
+          <div class="text-sm sm:text-base font-semibold text-terminal-accent mt-1.5">3 Reports (2 Crit)</div>
+        </div>
+        <div class="p-4 rounded-xl bg-terminal-card border border-terminal-border">
+          <div class="text-[11px] text-terminal-muted">PRIMARY_FOCUS</div>
+          <div class="text-sm sm:text-base font-semibold text-white mt-1.5">Web App Pentest</div>
+        </div>
+        <div class="p-4 rounded-xl bg-terminal-card border border-terminal-border">
+          <div class="text-[11px] text-terminal-muted">DISCLOSURE_ETHICS</div>
+          <div class="text-sm sm:text-base font-semibold text-terminal-cyan mt-1.5">100% Responsible</div>
+        </div>
       </div>
-      <button class="w-full py-2.5 px-3 rounded-lg bg-terminal-bg border border-terminal-border hover:border-terminal-accent text-xs font-mono text-terminal-accent transition-colors cursor-pointer" onclick="openWriteupModal(1)">
-       Analisis Teknis &rarr;
-      </button>
-     </article>
-     <!-- Temuan 3 -->
-     <article class="p-5 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all flex flex-col justify-between space-y-5">
-      <div class="space-y-3">
-       <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
-        <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/30 font-semibold">
-         MEDIUM-HIGH
-        </span>
-        <span class="text-terminal-muted">
-         CWE-79 / CWE-434
-        </span>
-       </div>
-       <h3 class="text-base font-bold text-white leading-snug">
-        HTML Injection via Upload Extension Filter Bypass
-       </h3>
-       <p class="text-xs text-terminal-muted leading-relaxed">
-        Kelemahan validasi ekstensi unggahan berkas memungkinkan file HTML lolos penyaringan dan di-render langsung oleh browser, membuka risiko spoofing antarmuka dan manipulasi konten.
-       </p>
+      <div class="flex flex-wrap gap-3 pt-2 font-mono text-xs sm:text-sm">
+        <a class="px-5 py-3 rounded-xl bg-terminal-accent text-terminal-bg font-semibold hover:bg-terminal-accentHover transition-colors" href="#findings">Lihat Temuan &amp; Write-ups</a>
+        <a class="px-5 py-3 rounded-xl bg-terminal-card border border-terminal-border text-terminal-text hover:border-terminal-accent/50 transition-colors" href="#contact">Hubungi / Disclosure</a>
       </div>
-      <button class="w-full py-2.5 px-3 rounded-lg bg-terminal-bg border border-terminal-border hover:border-terminal-accent text-xs font-mono text-terminal-accent transition-colors cursor-pointer" onclick="openWriteupModal(2)">
-       Analisis Teknis &rarr;
-      </button>
-     </article>
-    </div>
-   </section>
-   <!-- 6) Contact Section -->
-   <section class="p-6 sm:p-8 rounded-2xl bg-terminal-card border border-terminal-border space-y-5" id="contact">
-    <div class="space-y-2">
-     <div class="font-mono text-xs text-terminal-accent">
-      $ ./connect --secure
-     </div>
-     <h2 class="text-xl sm:text-2xl font-bold text-white">
-      Koordinasi &amp; Kontak
-     </h2>
-     <p class="text-sm text-terminal-muted max-w-xl leading-relaxed">
-      Terbuka untuk diskusi seputar
-      <em>
-       web application security
-      </em>
-      , peluang riset keamanan, maupun koordinasi
-      <em>
-       responsible disclosure
-      </em>
-      terenkripsi.
-     </p>
-    </div>
-    <div class="flex flex-wrap gap-3 font-mono text-xs sm:text-sm">
-     <a class="px-4 py-3 rounded-xl bg-terminal-bg border border-terminal-border hover:border-terminal-accent text-terminal-text transition-colors" href="mailto:pratamaska.m@gmail.com">
-      Email: pratamaska.m@gmail.com
-     </a>
-     <a class="px-4 py-3 rounded-xl bg-terminal-bg border border-terminal-border hover:border-terminal-accent text-terminal-text transition-colors" href="https://github.com/" rel="noopener noreferrer" target="_blank">
-      GitHub
-     </a>
-     <a class="px-4 py-3 rounded-xl bg-terminal-bg border border-terminal-border hover:border-terminal-accent text-terminal-text transition-colors" href="https://www.linkedin.com/in/sunday-pratamaska-maulidi-5557a1449/" rel="noopener noreferrer" target="_blank">
-      LinkedIn
-     </a>
-    </div>
-   </section>
+    </section>
+
+    <!-- 3) Section 01: Focus Areas & Fundamentals -->
+    <section class="space-y-6" id="focus">
+      <div class="flex items-center gap-3 font-mono">
+        <span class="text-terminal-accent text-sm">01.</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Focus Areas &amp; Fundamentals</h2>
+        <div class="h-px bg-terminal-border flex-1"></div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5">
+        <!-- Primary Track -->
+        <div class="p-6 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all space-y-3">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-terminal-accent border border-emerald-500/20">Primary Track</span>
+            <span class="text-terminal-muted">[01]</span>
+          </div>
+          <h3 class="text-lg font-semibold text-white">Web Application Penetration Testing</h3>
+          <p class="text-sm text-terminal-muted leading-relaxed">
+            Pengujian keamanan aplikasi web secara manual melalui intersepsi HTTP request, analisis otorisasi &amp; kontrol akses (IDOR / privilege escalation), validasi unggahan berkas, serta eksploitasi XSS dan HTML Injection.
+          </p>
+        </div>
+        <!-- Foundation 1 -->
+        <div class="p-6 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all space-y-3">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 text-terminal-cyan border border-cyan-500/20">Foundation</span>
+            <span class="text-terminal-muted">[02]</span>
+          </div>
+          <h3 class="text-lg font-semibold text-white">Basic Computer Networking</h3>
+          <p class="text-sm text-terminal-muted leading-relaxed">
+            Mempelajari fondasi arsitektur jaringan komputer, model OSI/TCP-IP, protokol HTTP/HTTPS, DNS, port scanning, serta analisis lalu lintas jaringan untuk memetakan permukaan serangan infrastruktur.
+          </p>
+        </div>
+        <!-- Foundation 2 -->
+        <div class="p-6 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all space-y-3">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 text-terminal-cyan border border-cyan-500/20">Foundation</span>
+            <span class="text-terminal-muted">[03]</span>
+          </div>
+          <h3 class="text-lg font-semibold text-white">Basic Linux Operating System</h3>
+          <p class="text-sm text-terminal-muted leading-relaxed">
+            Penguasaan lingkungan baris perintah (CLI) Linux, manajemen hak akses berkas (<em>file permissions</em>), manajemen proses, pemrosesan teks, serta pengoperasian utilitas keamanan di environment Linux.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) Section 02: Arsenal & Tools Used -->
+    <section class="space-y-6" id="tools">
+      <div class="flex items-center gap-3 font-mono">
+        <span class="text-terminal-accent text-sm">02.</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Arsenal &amp; Tools Used</h2>
+        <div class="h-px bg-terminal-border flex-1"></div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 font-mono">
+        <div class="p-5 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all space-y-2.5">
+          <div class="text-terminal-accent text-xs font-semibold">PROXY // INTERCEPT</div>
+          <div class="text-base font-bold text-white">Burp Suite</div>
+          <p class="text-xs text-terminal-muted font-sans leading-relaxed">
+            Intersepsi, manipulasi parameter request (Repeater), analisis session token, dan pengujian bypass kontrol akses.
+          </p>
+        </div>
+        <div class="p-5 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all space-y-2.5">
+          <div class="text-terminal-cyan text-xs font-semibold">OAST // CALLBACK</div>
+          <div class="text-base font-bold text-white break-all">app.httpcollaborator.com</div>
+          <p class="text-xs text-terminal-muted font-sans leading-relaxed">
+            Listener eksternal untuk validasi interaksi <em>Out-of-Band</em>, pembuktian PoC XSS lintas sesi, dan DNS/HTTP callback.
+          </p>
+        </div>
+        <div class="p-5 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all space-y-2.5">
+          <div class="text-terminal-accent text-xs font-semibold">RECON // NETWORK</div>
+          <div class="text-base font-bold text-white">Nmap</div>
+          <p class="text-xs text-terminal-muted font-sans leading-relaxed">
+            Pemetaan host aktif, enumerasi port terbuka, identifikasi versi layanan jaringan, dan pemindaian kerentanan dasar.
+          </p>
+        </div>
+        <div class="p-5 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all space-y-2.5">
+          <div class="text-terminal-cyan text-xs font-semibold">RECON // ASSET</div>
+          <div class="text-base font-bold text-white">Subfinder</div>
+          <p class="text-xs text-terminal-muted font-sans leading-relaxed">
+            Enumerasi subdomain pasif secara cepat untuk memetakan ruang lingkup aset (<em>attack surface</em>) target aplikasi web.
+          </p>
+        </div>
+        <div class="p-5 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all space-y-2.5">
+          <div class="text-terminal-accent text-xs font-semibold">EXPLOIT // SQLI</div>
+          <div class="text-base font-bold text-white">sqlmap</div>
+          <p class="text-xs text-terminal-muted font-sans leading-relaxed">
+            Deteksi dan verifikasi kerentanan SQL Injection pada parameter request secara terkontrol, hanya pada scope yang diizinkan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) Section 03: Verified Disclosure & Write-ups -->
+    <section class="space-y-6" id="findings">
+      <div class="flex items-center gap-3 font-mono">
+        <span class="text-terminal-accent text-sm">03.</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Verified Disclosure &amp; Write-ups</h2>
+        <div class="h-px bg-terminal-border flex-1"></div>
+      </div>
+
+      <!-- Hall of Fame Card -->
+      <div class="p-6 rounded-xl bg-terminal-card border border-emerald-500/30 space-y-3 shadow-lg shadow-emerald-950/10">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="font-mono text-xs text-terminal-accent">HALL OF FAME // VERIFIED DISCLOSURE</div>
+            <h3 class="text-xl font-bold text-white mt-1">K********.id</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/15 text-terminal-accent border border-emerald-500/30">Status: Patched &amp; Resolved</span>
+        </div>
+        <p class="text-sm text-terminal-muted leading-relaxed">
+          Mengidentifikasi dan melaporkan 3 kerentanan keamanan valid secara bertanggung jawab kepada tim K******** (termasuk 2 temuan berdampak <em>Critical Account Takeover</em> yang telah berhasil ditambal dan diverifikasi).
+        </p>
+      </div>
+
+      <!-- 3 Kartu Temuan -->
+      <div class="grid md:grid-cols-3 gap-5">
+        <!-- Temuan 1 -->
+        <article class="p-5 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+              <span class="px-2.5 py-0.5 rounded-md bg-red-500/15 text-red-400 border border-red-500/30 font-semibold">CRITICAL &bull; CVSS 9.8</span>
+              <span class="text-terminal-muted">CWE-639</span>
+            </div>
+            <h3 class="text-base font-bold text-white leading-snug">IDOR Leading to Full Account Takeover</h3>
+            <p class="text-xs text-terminal-muted leading-relaxed">
+              Manipulasi parameter ID pada mekanisme pembaruan profil memungkinkan pengubahan alamat email akun pengguna lain tanpa interaksi korban (0-click), berujung pada pengambilalihan akun penuh.
+            </p>
+          </div>
+          <button type="button" class="w-full py-2.5 px-3 rounded-lg bg-terminal-bg border border-terminal-border hover:border-terminal-accent text-xs font-mono text-terminal-accent transition-colors cursor-pointer" onclick="openWriteupModal(0)">
+            Analisis Teknis &rarr;
+          </button>
+        </article>
+        <!-- Temuan 2 -->
+        <article class="p-5 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+              <span class="px-2.5 py-0.5 rounded-md bg-red-500/15 text-red-400 border border-red-500/30 font-semibold">CRITICAL &bull; CVSS 9.6</span>
+              <span class="text-terminal-muted">CWE-79 / CWE-284</span>
+            </div>
+            <h3 class="text-base font-bold text-white leading-snug">Stored XSS via SVG Upload Chained to ATO</h3>
+            <p class="text-xs text-terminal-muted leading-relaxed">
+              Kurangnya sanitasi struktur XML pada unggahan berkas SVG memungkinkan eksekusi JavaScript di konteks domain utama, membaca token sesi korban, dan mengubah kredensial akun secara otomatis.
+            </p>
+          </div>
+          <button type="button" class="w-full py-2.5 px-3 rounded-lg bg-terminal-bg border border-terminal-border hover:border-terminal-accent text-xs font-mono text-terminal-accent transition-colors cursor-pointer" onclick="openWriteupModal(1)">
+            Analisis Teknis &rarr;
+          </button>
+        </article>
+        <!-- Temuan 3 -->
+        <article class="p-5 rounded-xl bg-terminal-card border border-terminal-border glow-border transition-all flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/30 font-semibold">MEDIUM-HIGH</span>
+              <span class="text-terminal-muted">CWE-79 / CWE-434</span>
+            </div>
+            <h3 class="text-base font-bold text-white leading-snug">HTML Injection via Upload Extension Filter Bypass</h3>
+            <p class="text-xs text-terminal-muted leading-relaxed">
+              Kelemahan validasi ekstensi unggahan berkas memungkinkan file HTML lolos penyaringan dan di-render langsung oleh browser, membuka risiko spoofing antarmuka dan manipulasi konten.
+            </p>
+          </div>
+          <button type="button" class="w-full py-2.5 px-3 rounded-lg bg-terminal-bg border border-terminal-border hover:border-terminal-accent text-xs font-mono text-terminal-accent transition-colors cursor-pointer" onclick="openWriteupModal(2)">
+            Analisis Teknis &rarr;
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6) Contact Section -->
+    <section class="p-6 sm:p-8 rounded-2xl bg-terminal-card border border-terminal-border space-y-5" id="contact">
+      <div class="space-y-2">
+        <div class="font-mono text-xs text-terminal-accent">$ ./connect --secure</div>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Koordinasi &amp; Kontak</h2>
+        <p class="text-sm text-terminal-muted max-w-xl leading-relaxed">
+          Terbuka untuk diskusi seputar <em>web application security</em>, peluang riset keamanan, maupun koordinasi <em>responsible disclosure</em> terenkripsi.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 font-mono text-xs sm:text-sm">
+        <a class="px-4 py-3 rounded-xl bg-terminal-bg border border-terminal-border hover:border-terminal-accent text-terminal-text transition-colors" href="mailto:pratamaska.m@gmail.com">Email: pratamaska.m@gmail.com</a>
+        <a class="px-4 py-3 rounded-xl bg-terminal-bg border border-terminal-border hover:border-terminal-accent text-terminal-text transition-colors" href="https://github.com/sundaypratamaska" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <a class="px-4 py-3 rounded-xl bg-terminal-bg border border-terminal-border hover:border-terminal-accent text-terminal-text transition-colors" href="https://www.linkedin.com/in/sunday-pratamaska-maulidi-5557a1449/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+      </div>
+    </section>
   </main>
+
   <!-- Footer -->
   <footer class="border-t border-terminal-border py-8 font-mono text-xs text-terminal-muted">
-   <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-    <p>
-     &copy;
-     <span id="year">
-     </span>
-     Sunday Pratamaska Maulidi (Gray // Sunday). All findings disclosed ethically.
-    </p>
-   </div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>&copy; <span id="year"></span> Sunday Pratamaska Maulidi (Gray // Sunday). All findings disclosed ethically.</p>
+    </div>
   </footer>
+
   <!-- Modal Analisis Teknis (Redacted untuk Etika Responsible Disclosure) -->
   <div class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" id="writeupModal" onclick="handleBackdropClick(event, 'writeupModal')">
-   <div class="bg-terminal-card border border-terminal-border rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 space-y-5 shadow-2xl">
-    <div class="flex items-start justify-between gap-4 border-b border-terminal-border pb-4">
-     <div>
-      <div class="font-mono text-xs text-terminal-accent" id="modalMeta">
+    <div class="bg-terminal-card border border-terminal-border rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 space-y-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-terminal-border pb-4">
+        <div>
+          <div class="font-mono text-xs text-terminal-accent" id="modalMeta"></div>
+          <h3 class="text-lg sm:text-xl font-bold text-white mt-1" id="modalTitle"></h3>
+        </div>
+        <button type="button" class="text-terminal-muted hover:text-white font-mono text-xs px-2.5 py-1.5 rounded-lg border border-terminal-border cursor-pointer" onclick="closeWriteupModal()">[ESC]</button>
       </div>
-      <h3 class="text-lg sm:text-xl font-bold text-white mt-1" id="modalTitle">
-      </h3>
-     </div>
-     <button class="text-terminal-muted hover:text-white font-mono text-xs px-2.5 py-1.5 rounded-lg border border-terminal-border cursor-pointer" onclick="closeWriteupModal()">
-      [ESC]
-     </button>
+      <div class="space-y-4 text-sm text-terminal-muted leading-relaxed" id="modalBody"></div>
+      <div class="pt-4 border-t border-terminal-border flex flex-wrap justify-between items-center gap-3 font-mono text-xs">
+        <span class="text-terminal-muted">Disclosure Policy: Endpoint &amp; payload sensitif disamarkan (redacted).</span>
+        <button type="button" class="px-4 py-2 rounded-lg bg-terminal-accent text-terminal-bg font-semibold hover:bg-terminal-accentHover cursor-pointer" onclick="closeWriteupModal()">Tutup</button>
+      </div>
     </div>
-    <div class="space-y-4 text-sm text-terminal-muted leading-relaxed" id="modalBody">
-    </div>
-    <div class="pt-4 border-t border-terminal-border flex flex-wrap justify-between items-center gap-3 font-mono text-xs">
-     <span class="text-terminal-muted">
-      Disclosure Policy: Endpoint &amp; payload sensitif disamarkan (redacted).
-     </span>
-     <button class="px-4 py-2 rounded-lg bg-terminal-accent text-terminal-bg font-semibold hover:bg-terminal-accentHover cursor-pointer" onclick="closeWriteupModal()">
-      Tutup
-     </button>
-    </div>
-   </div>
   </div>
+
   <script>
-   // Set tahun dinamis di footer         document.getElementById('year').textContent = new Date().getFullYear();          // Data Analisis Teknis (Redacted untuk kepatuhan Responsible Disclosure)         const writeups = [             {                 meta: "KOLABOPOS.ID // CRITICAL (CVSS 9.8) // CWE-639",                 title: "IDOR Leading to Full Account Takeover",                 rootCause: "Server tidak memvalidasi kepemilikan resource pada endpoint pembaruan profil (POST /api/[REDACTED]/{id}). Parameter ID numerik dalam request dapat dimanipulasi oleh pengguna terautentikasi untuk mengubah data profil milik akun lain.",                 methodology: "Menggunakan Burp Suite Repeater untuk mengintersep request pembaruan profil dan memodifikasi nilai ID target dengan ID milik akun pengujian kedua. Server mengembalikan status HTTP 200 OK dan memperbarui alamat email korban tanpa interaksi apa pun dari sisi korban (0-click).",                 redactedSnippet: "POST /[REDACTED_ENDPOINT]/{TARGET_ID} HTTP/1.1\nHost: kolabopos.id\nCookie: session=[REDACTED_ATTACKER_SESSION]\n\n_method=PUT&email=[REDACTED_NEW_EMAIL]&companyName=[REDACTED]",                 impact: "Pengambilalihan akun penuh (Full Account Takeover) dengan memanfaatkan fitur reset kata sandi setelah alamat email korban diubah, serta potensi enumerasi massal terhadap akun bisnis lain.",                 remediation: "Menerapkan validasi kepemilikan berbasis sesi aktif di sisi server (membandingkan ID pengguna yang sedang login dengan pemilik resource) serta menerapkan Authorization Policy pada framework."             },             {                 meta: "KOLABOPOS.ID // CRITICAL (CVSS 9.6) // CWE-79 & CWE-284",                 title: "Stored XSS via SVG Upload Chained to Account Takeover",                 rootCause: "Fitur unggah foto profil mengizinkan berkas berekstensi .svg tanpa sanitasi struktur XML maupun pembatasan eksekusi skrip, sehingga browser me-render file sebagai dokumen aktif pada domain utama aplikasi.",                 methodology: "Mengunggah berkas SVG bermuatan event handler JavaScript dan memverifikasi eksekusi lintas sesi (cross-user) melalui listener eksternal di app.httpcollaborator.com. Skrip terbukti dapat membaca token anti-CSRF sesi korban dan memicu pembaruan email akun.",                 redactedSnippet: "<svg xmlns=\\"http://www.w3.org/2000/svg\\" onload=\\"/\* [PAYLOAD REDACTED: Fetch CSRF token & trigger profile email update via same-origin] \*/\\">\n  <!-- Verified callback received on app.httpcollaborator.com -->\n</svg>",                 impact: "Eksekusi JavaScript arbitrer dalam konteks sesi pengguna lain yang berujung pada kebocoran token sesi dan pengambilalihan akun secara penuh.",                 remediation: "Melakukan sanitasi konten XML/SVG di sisi server, mengonversi unggahan gambar ke format raster (PNG/WebP), menyertakan header Content-Disposition: attachment serta X-Content-Type-Options: nosniff, dan menyajikan aset unggahan dari subdomain terpisah."             },             {                 meta: "KOLABOPOS.ID // MEDIUM-HIGH // CWE-79 & CWE-434",                 title: "HTML Injection via Upload Extension Filter Bypass",                 rootCause: "Validasi filter unggahan berkas belum memeriksa tipe MIME aktual di sisi server dan dapat dilewati melalui teknik manipulasi ekstensi berkas.",                 methodology: "Melakukan pengujian bypass filter unggahan melalui Burp Suite sehingga berkas bermuatan markup HTML tersimpan di server dan dapat diakses langsung melalui browser dengan Content-Type text/html.",                 redactedSnippet: "Content-Disposition: form-data; name=\\"file\\"; filename=\\"[REDACTED_BYPASS].html\\"\nContent-Type: text/html\n\n<!-- [HTML MARKUP REDACTED] -->",                 impact: "Penyerang dapat menyisipkan halaman HTML palsu di bawah domain resmi aplikasi untuk memfasilitasi serangan rekayasa sosial (phishing) yang kredibel terhadap pengguna lain.",                 remediation: "Menerapkan whitelist ekstensi yang ketat di sisi backend, memvalidasi tipe MIME aktual menggunakan inspeksi magic bytes / finfo, dan memaksa pengunduhan berkas non-gambar."             }         ];          function openWriteupModal(index) {             const item = writeups[index];             document.getElementById('modalMeta').textContent = item.meta;             document.getElementById('modalTitle').textContent = item.title;             document.getElementById('modalBody').innerHTML = \`                 <div class="space-y-1.5">                     <h4 class="font-mono text-xs font-semibold text-white uppercase tracking-wider">Root Cause</h4>                     <p>${item.rootCause}</p>                 </div>                 <div class="space-y-1.5">                     <h4 class="font-mono text-xs font-semibold text-white uppercase tracking-wider">Verification Methodology</h4>                     <p>${item.methodology}</p>                 </div>                 <div class="p-3.5 rounded-xl bg-terminal-bg border border-terminal-border font-mono text-xs text-slate-300 overflow-x-auto">                     <pre>${item.redactedSnippet}</pre>                 </div>                 <div class="space-y-1.5">                     <h4 class="font-mono text-xs font-semibold text-white uppercase tracking-wider">Security Impact</h4>                     <p>${item.impact}</p>                 </div>                 <div class="space-y-1.5">                     <h4 class="font-mono text-xs font-semibold text-terminal-accent uppercase tracking-wider">Recommended Remediation</h4>                     <p>${item.remediation}</p>                 </div>             \`;             const modal = document.getElementById('writeupModal');             modal.classList.remove('hidden');             modal.classList.add('flex');             document.body.style.overflow = 'hidden';         }          function closeWriteupModal() {             const modal = document.getElementById('writeupModal');             modal.classList.add('hidden');             modal.classList.remove('flex');             document.body.style.overflow = '';         }
-          function handleBackdropClick(event, modalId) {             if (event.target.id === modalId) {                 if (modalId === 'writeupModal') closeWriteupModal();              }         }
-          document.addEventListener('keydown', (e) => {             if (e.key === 'Escape') {                 closeWriteupModal();             }         });
+    // Set tahun dinamis di footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Data Analisis Teknis (Redacted untuk kepatuhan Responsible Disclosure)
+    const writeups = [
+      {
+        meta: "K********.ID // CRITICAL (CVSS 9.8) // CWE-639",
+        title: "IDOR Leading to Full Account Takeover",
+        rootCause: "Server tidak memvalidasi kepemilikan resource pada endpoint pembaruan profil (POST /api/[REDACTED]/{id}). Parameter ID numerik dalam request dapat dimanipulasi oleh pengguna terautentikasi untuk mengubah data profil milik akun lain.",
+        methodology: "Menggunakan Burp Suite Repeater untuk mengintersep request pembaruan profil dan memodifikasi nilai ID target dengan ID milik akun pengujian kedua. Server mengembalikan status HTTP 200 OK dan memperbarui alamat email korban tanpa interaksi apa pun dari sisi korban (0-click).",
+        redactedSnippet: `POST /[REDACTED_ENDPOINT]/{TARGET_ID} HTTP/1.1
+Host: k********.id
+Cookie: session=[REDACTED_ATTACKER_SESSION]
+
+_method=PUT&email=[REDACTED_NEW_EMAIL]&companyName=[REDACTED]`,
+        impact: "Pengambilalihan akun penuh (Full Account Takeover) dengan memanfaatkan fitur reset kata sandi setelah alamat email korban diubah, serta potensi enumerasi massal terhadap akun bisnis lain.",
+        remediation: "Menerapkan validasi kepemilikan berbasis sesi aktif di sisi server (membandingkan ID pengguna yang sedang login dengan pemilik resource) serta menerapkan Authorization Policy pada framework."
+      },
+      {
+        meta: "K********.ID // CRITICAL (CVSS 9.6) // CWE-79 & CWE-284",
+        title: "Stored XSS via SVG Upload Chained to Account Takeover",
+        rootCause: "Fitur unggah foto profil mengizinkan berkas berekstensi .svg tanpa sanitasi struktur XML maupun pembatasan eksekusi skrip, sehingga browser me-render file sebagai dokumen aktif pada domain utama aplikasi.",
+        methodology: "Mengunggah berkas SVG bermuatan event handler JavaScript dan memverifikasi eksekusi lintas sesi (cross-user) melalui listener eksternal di app.httpcollaborator.com. Skrip terbukti dapat membaca token anti-CSRF sesi korban dan memicu pembaruan email akun.",
+        redactedSnippet: `<svg xmlns="http://www.w3.org/2000/svg" onload="[PAYLOAD REDACTED: fetch CSRF token & trigger profile email update via same-origin]">
+  <!-- Verified callback received on app.httpcollaborator.com -->
+</svg>`,
+        impact: "Eksekusi JavaScript arbitrer dalam konteks sesi pengguna lain yang berujung pada kebocoran token sesi dan pengambilalihan akun secara penuh.",
+        remediation: "Melakukan sanitasi konten XML/SVG di sisi server, mengonversi unggahan gambar ke format raster (PNG/WebP), menyertakan header Content-Disposition: attachment serta X-Content-Type-Options: nosniff, dan menyajikan aset unggahan dari subdomain terpisah."
+      },
+      {
+        meta: "K********.ID // MEDIUM-HIGH // CWE-79 & CWE-434",
+        title: "HTML Injection via Upload Extension Filter Bypass",
+        rootCause: "Validasi filter unggahan berkas belum memeriksa tipe MIME aktual di sisi server dan dapat dilewati melalui teknik manipulasi ekstensi berkas.",
+        methodology: "Melakukan pengujian bypass filter unggahan melalui Burp Suite sehingga berkas bermuatan markup HTML tersimpan di server dan dapat diakses langsung melalui browser dengan Content-Type text/html.",
+        redactedSnippet: `Content-Disposition: form-data; name="file"; filename="[REDACTED_BYPASS].html"
+Content-Type: text/html
+
+<!-- [HTML MARKUP REDACTED] -->`,
+        impact: "Penyerang dapat menyisipkan halaman HTML palsu di bawah domain resmi aplikasi untuk memfasilitasi serangan rekayasa sosial (phishing) yang kredibel terhadap pengguna lain.",
+        remediation: "Menerapkan whitelist ekstensi yang ketat di sisi backend, memvalidasi tipe MIME aktual menggunakan inspeksi magic bytes / finfo, dan memaksa pengunduhan berkas non-gambar."
+      }
+    ];
+
+    // Escape HTML supaya snippet tampil sebagai teks, bukan di-render browser
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function openWriteupModal(index) {
+      const item = writeups[index];
+      document.getElementById('modalMeta').textContent = item.meta;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="space-y-1.5">
+          <h4 class="font-mono text-xs font-semibold text-white uppercase tracking-wider">Root Cause</h4>
+          <p>${escapeHtml(item.rootCause)}</p>
+        </div>
+        <div class="space-y-1.5">
+          <h4 class="font-mono text-xs font-semibold text-white uppercase tracking-wider">Verification Methodology</h4>
+          <p>${escapeHtml(item.methodology)}</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-terminal-bg border border-terminal-border font-mono text-xs text-slate-300 overflow-x-auto">
+          <pre>${escapeHtml(item.redactedSnippet)}</pre>
+        </div>
+        <div class="space-y-1.5">
+          <h4 class="font-mono text-xs font-semibold text-white uppercase tracking-wider">Security Impact</h4>
+          <p>${escapeHtml(item.impact)}</p>
+        </div>
+        <div class="space-y-1.5">
+          <h4 class="font-mono text-xs font-semibold text-terminal-accent uppercase tracking-wider">Recommended Remediation</h4>
+          <p>${escapeHtml(item.remediation)}</p>
+        </div>
+      `;
+      const modal = document.getElementById('writeupModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeWriteupModal() {
+      const modal = document.getElementById('writeupModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function handleBackdropClick(event, modalId) {
+      if (event.target.id === modalId) {
+        if (modalId === 'writeupModal') closeWriteupModal();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeWriteupModal();
+      }
+    });
   </script>
- </body>
+</body>
 </html>
