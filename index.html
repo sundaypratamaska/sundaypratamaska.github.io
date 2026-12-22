@@ -18,6 +18,20 @@
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070b10'/%3E%3Cpath d='M8 10l6 6-6 6M16 22h8' stroke='%2310b981' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
 
+  <!-- Anti-flicker theme initialization (default: dark) -->
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('sunday-sec-theme');
+        if (saved === 'light' || saved === 'dark') {
+          theme = saved;
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
   <style>
     /* =========================================================================
        DESIGN TOKENS
@@ -57,6 +71,18 @@
       --line: rgba(148, 163, 184, 0.16);
       --line-strong: rgba(148, 163, 184, 0.28);
 
+      --topbar-bg: rgba(6, 9, 14, 0.86);
+      --bg-radial-main: rgba(16, 185, 129, 0.18);
+      --bg-grid-line: rgba(148, 163, 184, 0.045);
+      --hero-radial: rgba(16, 185, 129, 0.16);
+      --hero-radial-lg: rgba(16, 185, 129, 0.18);
+      --hero-side-color: rgba(148, 163, 184, 0.22);
+      --heading-strong: #ffffff;
+      --btn-main-fg: #04110b;
+      --scrollbar-track: rgba(6, 9, 14, 0.55);
+      --scrollbar-thumb: rgba(16, 185, 129, 0.55);
+      --scrollbar-thumb-hover: rgba(52, 211, 153, 0.8);
+
       --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
@@ -76,6 +102,71 @@
     }
 
     /* =========================================================================
+       LIGHT THEME OVERRIDES
+       ========================================================================= */
+    html[data-theme="light"] {
+      --bg-base: #f4f7f5;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f9fcfa;
+      --bg-chip: rgba(15, 23, 42, 0.04);
+
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-dim: #475569;
+
+      --green: #059669;
+      --green-bright: #047857;
+      --green-bg: rgba(5, 150, 105, 0.12);
+      --green-border: rgba(5, 150, 105, 0.38);
+      --green-glow: rgba(5, 150, 105, 0.18);
+
+      --red-bg: rgba(220, 38, 38, 0.12);
+      --red-fg: #991b1b;
+      --red-bd: rgba(220, 38, 38, 0.34);
+
+      --orange-bg: rgba(234, 88, 12, 0.12);
+      --orange-fg: #9a3412;
+      --orange-bd: rgba(234, 88, 12, 0.34);
+
+      --yellow-bg: rgba(202, 138, 4, 0.14);
+      --yellow-fg: #854d0e;
+      --yellow-bd: rgba(202, 138, 4, 0.36);
+
+      --blue-bg: rgba(2, 132, 199, 0.12);
+      --blue-fg: #075985;
+      --blue-bd: rgba(2, 132, 199, 0.34);
+
+      --line: rgba(15, 23, 42, 0.14);
+      --line-strong: rgba(15, 23, 42, 0.24);
+
+      --topbar-bg: rgba(244, 247, 245, 0.88);
+      --bg-radial-main: rgba(5, 150, 105, 0.12);
+      --bg-grid-line: rgba(15, 23, 42, 0.055);
+      --hero-radial: rgba(5, 150, 105, 0.12);
+      --hero-radial-lg: rgba(5, 150, 105, 0.14);
+      --hero-side-color: rgba(15, 23, 42, 0.24);
+      --heading-strong: #0f172a;
+      --btn-main-fg: #ffffff;
+      --scrollbar-track: rgba(244, 247, 245, 0.85);
+      --scrollbar-thumb: rgba(5, 150, 105, 0.45);
+      --scrollbar-thumb-hover: rgba(4, 120, 87, 0.72);
+    }
+
+    html.theme-transitioning,
+    html.theme-transitioning body,
+    html.theme-transitioning .topbar,
+    html.theme-transitioning .card,
+    html.theme-transitioning .btn,
+    html.theme-transitioning .c-btn,
+    html.theme-transitioning .badge,
+    html.theme-transitioning .step-n,
+    html.theme-transitioning .foot,
+    html.theme-transitioning .brand-icon,
+    html.theme-transitioning .theme-toggle {
+      transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+    }
+
+    /* =========================================================================
        RESET, SCROLLBAR & NOISE OVERLAY
        ========================================================================= */
     *, *::before, *::after {
@@ -86,7 +177,7 @@
       scroll-behavior: smooth;
       overflow-x: hidden;
       scrollbar-width: thin;
-      scrollbar-color: rgba(16, 185, 129, 0.55) rgba(6, 9, 14, 0.55);
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
     }
 
     html::-webkit-scrollbar {
@@ -95,18 +186,18 @@
     }
 
     html::-webkit-scrollbar-track {
-      background: rgba(6, 9, 14, 0.55);
+      background: var(--scrollbar-track);
     }
 
     html::-webkit-scrollbar-thumb {
-      background: rgba(16, 185, 129, 0.55);
+      background: var(--scrollbar-thumb);
       border-radius: var(--r-full);
       border: 2px solid transparent;
       background-clip: content-box;
     }
 
     html::-webkit-scrollbar-thumb:hover {
-      background: rgba(52, 211, 153, 0.8);
+      background: var(--scrollbar-thumb-hover);
       border: 2px solid transparent;
       background-clip: content-box;
     }
@@ -120,9 +211,9 @@
       color: var(--text-main);
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(ellipse 70% 44% at 50% 10%, rgba(16, 185, 129, 0.18), transparent 72%),
-        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+        radial-gradient(ellipse 70% 44% at 50% 10%, var(--bg-radial-main), transparent 72%),
+        linear-gradient(to right, var(--bg-grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid-line) 1px, transparent 1px);
       background-size: 100% 100%, 32px 32px, 32px 32px;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -136,6 +227,10 @@
       opacity: 0.025;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
       background-repeat: repeat;
+    }
+
+    html[data-theme="light"] .noise-overlay {
+      opacity: 0.018;
     }
 
     p {
@@ -169,7 +264,7 @@
       top: 0;
       z-index: 30;
       padding-block: 6px;
-      background: rgba(6, 9, 14, 0.86);
+      background: var(--topbar-bg);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
@@ -248,6 +343,41 @@
       transform: scaleX(1);
     }
 
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      margin-left: 4px;
+      padding: 0;
+      border-radius: var(--r-sm);
+      background: var(--bg-chip);
+      border: 1px solid var(--line-strong);
+      color: var(--text-body);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color var(--ease), background-color var(--ease), border-color var(--ease);
+    }
+
+    .theme-toggle:hover,
+    .theme-toggle:focus-visible {
+      color: var(--green-bright);
+      border-color: var(--green-border);
+      background: var(--green-bg);
+    }
+
+    .theme-toggle svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    html:not([data-theme="light"]) .icon-moon,
+    html[data-theme="light"] .icon-sun {
+      display: none;
+    }
+
     /* =========================================================================
        SECTIONS & CARDS
        ========================================================================= */
@@ -306,7 +436,7 @@
       inset: -24px 0;
       z-index: -1;
       pointer-events: none;
-      background: radial-gradient(ellipse 56% 52% at 50% 45%, rgba(16, 185, 129, 0.16), transparent 72%);
+      background: radial-gradient(ellipse 56% 52% at 50% 45%, var(--hero-radial), transparent 72%);
     }
 
     .hero-side {
@@ -334,7 +464,7 @@
     @media (min-width: 1025px) {
       .hero::before {
         inset: -32px -28vw;
-        background: radial-gradient(ellipse 68% 58% at 50% 46%, rgba(16, 185, 129, 0.18), transparent 74%);
+        background: radial-gradient(ellipse 68% 58% at 50% 46%, var(--hero-radial-lg), transparent 74%);
       }
 
       .hero-side {
@@ -347,7 +477,7 @@
         font-family: var(--font-mono);
         font-size: 12px;
         line-height: 1.5;
-        color: rgba(148, 163, 184, 0.22);
+        color: var(--hero-side-color);
         pointer-events: none;
         user-select: none;
       }
@@ -414,13 +544,22 @@
       background: var(--green-bg);
     }
 
+    html[data-theme="light"] .avatar {
+      border-color: #6ee7b7;
+      background-color: #d1fae5;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%23d1fae5'/%3E%3Ccircle cx='80' cy='62' r='28' fill='%23a7f3d0' stroke='%23047857' stroke-width='2'/%3E%3Cpath d='M32 138c8-24 26-36 48-36s40 12 48 36' fill='%23a7f3d0' stroke='%23047857' stroke-width='2'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      content: "";
+    }
+
     .hero-name {
       margin: 0;
       font-size: clamp(24px, 3.6vw, 44px);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.15;
-      color: #ffffff;
+      color: var(--heading-strong);
     }
 
     @media (min-width: 768px) {
@@ -476,7 +615,7 @@
 
     .btn-main {
       background: var(--green);
-      color: #04110b;
+      color: var(--btn-main-fg);
     }
 
     .btn-main:hover {
@@ -622,7 +761,7 @@
       font-size: 17px;
       font-weight: 700;
       line-height: 1.35;
-      color: #ffffff;
+      color: var(--heading-strong);
     }
 
     .card-arrow {
@@ -718,7 +857,7 @@
       font-family: var(--font-mono);
       font-size: 14px;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--heading-strong);
     }
 
     .step p {
@@ -813,6 +952,9 @@
         text-align: center;
       }
     }
+      .avatar.avatar-light,
+    html[data-theme="light"] .avatar:not(.avatar-light) { display: none; }
+    html[data-theme="light"] .avatar.avatar-light { display: inline-block; }
   </style>
 </head>
 <body>
@@ -829,6 +971,22 @@
         <a href="#disclosures">Disclosures</a>
         <a href="#methodology">Methodology</a>
         <a href="#contact">Contact</a>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Switch to light mode"
+          aria-pressed="false"
+          title="Switch to light mode"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
       </nav>
     </div>
   </header>
@@ -855,6 +1013,13 @@
         <img
           class="avatar"
           src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%230b1620'/%3E%3Ccircle cx='80' cy='62' r='28' fill='%2310b981' fill-opacity='0.28' stroke='%2334d399' stroke-width='2'/%3E%3Cpath d='M32 138c8-24 26-36 48-36s40 12 48 36' fill='%2310b981' fill-opacity='0.2' stroke='%2334d399' stroke-width='2'/%3E%3C/svg%3E"
+          alt="Profile avatar for Sunday Pratamaska Maulidi"
+          width="82"
+          height="82"
+        />
+        <img
+          class="avatar avatar-light"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%23d1fae5'/%3E%3Ccircle cx='80' cy='62' r='28' fill='%23047857' fill-opacity='0.3' stroke='%23047857' stroke-width='2'/%3E%3Cpath d='M32 138c8-24 26-36 48-36s40 12 48 36' fill='%23047857' fill-opacity='0.2' stroke='%23047857' stroke-width='2'/%3E%3C/svg%3E"
           alt="Profile avatar for Sunday Pratamaska Maulidi"
           width="82"
           height="82"
@@ -1116,6 +1281,371 @@
         if (stepsEl) {
           stepsEl.classList.add('is-visible');
         }
+      }
+    })();
+  </script>
+
+  <!-- Interactive Cursor Bug (Verlet rope + Web Audio API squeak) -->
+  <script>
+    (function () {
+      'use strict';
+
+      const prefersReducedMotion =
+        window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isCoarsePointer =
+        window.matchMedia &&
+        window.matchMedia('(pointer: coarse)').matches;
+      const hasTouchOnly =
+        isCoarsePointer ||
+        ('ontouchstart' in window &&
+          navigator.maxTouchPoints > 0 &&
+          !window.matchMedia('(pointer: fine)').matches);
+
+      if (prefersReducedMotion || hasTouchOnly) {
+        return;
+      }
+
+      const CONFIG = {
+        dotRadius: 5,
+        accentColor: '#10b981',
+        accentBright: '#34d399',
+        ropeLength: 80,
+        ropeSegments: 12,
+        gravity: 0.45,
+        damping: 0.94,
+        constraintIterations: 6,
+        bugSize: 24,
+        legSpeed: 0.012,
+        soundVolume: 0.12,
+        soundDuration: 0.14,
+        clickImpulseY: -9,
+        clickImpulseX: 6
+      };
+
+      const SEGMENT_LENGTH = CONFIG.ropeLength / CONFIG.ropeSegments;
+
+      function getPalette() {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        if (isLight) {
+          return {
+            accent: '#059669',
+            bright: '#047857',
+            rope: 'rgba(5, 150, 105, 0.65)',
+            bodyFill: '#ffffff',
+            spineStroke: 'rgba(4, 120, 87, 0.45)',
+            eyeFill: '#f4f7f5'
+          };
+        }
+        return {
+          accent: CONFIG.accentColor,
+          bright: CONFIG.accentBright,
+          rope: 'rgba(16, 185, 129, 0.65)',
+          bodyFill: '#0c121b',
+          spineStroke: 'rgba(52, 211, 153, 0.45)',
+          eyeFill: '#06090e'
+        };
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.setAttribute('aria-hidden', 'true');
+      canvas.style.position = 'fixed';
+      canvas.style.inset = '0';
+      canvas.style.width = '100vw';
+      canvas.style.height = '100vh';
+      canvas.style.pointerEvents = 'none';
+      canvas.style.zIndex = '2147483647';
+      document.body.appendChild(canvas);
+
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+
+      const mouse = { x: -999, y: -999, visible: false };
+      const points = [];
+      for (let i = 0; i <= CONFIG.ropeSegments; i++) {
+        points.push({
+          x: mouse.x,
+          y: mouse.y + i * SEGMENT_LENGTH,
+          oldX: mouse.x,
+          oldY: mouse.y + i * SEGMENT_LENGTH
+        });
+      }
+
+      function resetRopeToMouse() {
+        for (let i = 0; i <= CONFIG.ropeSegments; i++) {
+          points[i].x = mouse.x;
+          points[i].y = mouse.y + i * SEGMENT_LENGTH;
+          points[i].oldX = points[i].x;
+          points[i].oldY = points[i].y;
+        }
+      }
+
+      let audioCtx = null;
+      function playSqueakSound() {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(1180, now + 0.055);
+          osc.frequency.exponentialRampToValueAtTime(640, now + CONFIG.soundDuration);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(CONFIG.soundVolume, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + CONFIG.soundDuration);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + CONFIG.soundDuration + 0.01);
+        } catch (e) {}
+      }
+
+      window.addEventListener('mousemove', function (e) {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        if (!mouse.visible) {
+          mouse.visible = true;
+          resetRopeToMouse();
+        }
+      }, { passive: true });
+
+      document.addEventListener('mouseleave', function () {
+        mouse.visible = false;
+      });
+
+      window.addEventListener('blur', function () {
+        mouse.visible = false;
+      });
+
+      window.addEventListener('mousedown', function (e) {
+        if (e.button !== 0 || !mouse.visible) return;
+        playSqueakSound();
+
+        const tip = points[points.length - 1];
+        const randomSide = (Math.random() - 0.5) * 2 * CONFIG.clickImpulseX;
+        tip.oldX -= randomSide;
+        tip.oldY -= CONFIG.clickImpulseY;
+      });
+
+      function updatePhysics() {
+        if (!mouse.visible) return;
+
+        points[0].x = mouse.x;
+        points[0].y = mouse.y;
+        points[0].oldX = mouse.x;
+        points[0].oldY = mouse.y;
+
+        for (let i = 1; i < points.length; i++) {
+          const p = points[i];
+          const vx = (p.x - p.oldX) * CONFIG.damping;
+          const vy = (p.y - p.oldY) * CONFIG.damping;
+          p.oldX = p.x;
+          p.oldY = p.y;
+          p.x += vx;
+          p.y += vy + CONFIG.gravity;
+        }
+
+        for (let iter = 0; iter < CONFIG.constraintIterations; iter++) {
+          points[0].x = mouse.x;
+          points[0].y = mouse.y;
+
+          for (let i = 0; i < points.length - 1; i++) {
+            const p1 = points[i];
+            const p2 = points[i + 1];
+            const dx = p2.x - p1.x;
+            const dy = p2.y - p1.y;
+            const dist = Math.hypot(dx, dy) || 0.0001;
+            const diff = (SEGMENT_LENGTH - dist) / dist;
+
+            if (i === 0) {
+              p2.x += dx * diff;
+              p2.y += dy * diff;
+            } else {
+              const offsetX = dx * diff * 0.5;
+              const offsetY = dy * diff * 0.5;
+              p1.x -= offsetX;
+              p1.y -= offsetY;
+              p2.x += offsetX;
+              p2.y += offsetY;
+            }
+          }
+        }
+      }
+
+      function drawBug(x, y, angle, time, palette) {
+        const s = CONFIG.bugSize / 24;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.scale(s, s);
+
+        ctx.strokeStyle = palette.bright;
+        ctx.lineWidth = 1.4;
+        ctx.lineCap = 'round';
+
+        const legOffsetsY = [-4, 0, 4];
+        for (let i = 0; i < 3; i++) {
+          const wiggle = Math.sin(time * CONFIG.legSpeed + i * 1.9) * 2.2;
+          const baseY = legOffsetsY[i];
+
+          ctx.beginPath();
+          ctx.moveTo(-4, baseY);
+          ctx.quadraticCurveTo(-9, baseY - 2 + wiggle * 0.5, -11.5, baseY + 1 + wiggle);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(4, baseY);
+          ctx.quadraticCurveTo(9, baseY - 2 - wiggle * 0.5, 11.5, baseY + 1 - wiggle);
+          ctx.stroke();
+        }
+
+        const antWiggle = Math.sin(time * CONFIG.legSpeed * 1.3) * 1.6;
+        ctx.strokeStyle = palette.accent;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(-2, 8);
+        ctx.quadraticCurveTo(-5, 12, -6 + antWiggle, 15);
+        ctx.moveTo(2, 8);
+        ctx.quadraticCurveTo(5, 12, 6 - antWiggle, 15);
+        ctx.stroke();
+
+        ctx.fillStyle = palette.bodyFill;
+        ctx.strokeStyle = palette.accent;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.ellipse(0, -1, 5.8, 7.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = palette.spineStroke;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, -7);
+        ctx.lineTo(0, 4);
+        ctx.stroke();
+
+        ctx.fillStyle = palette.accent;
+        ctx.beginPath();
+        ctx.arc(0, 6.2, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = palette.eyeFill;
+        ctx.beginPath();
+        ctx.arc(-1.4, 7.1, 0.75, 0, Math.PI * 2);
+        ctx.arc(1.4, 7.1, 0.75, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function render(time) {
+        ctx.clearRect(0, 0, width, height);
+
+        if (mouse.visible) {
+          const palette = getPalette();
+          updatePhysics();
+
+          ctx.save();
+          ctx.strokeStyle = palette.rope;
+          ctx.lineWidth = 1.6;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(points[0].x, points[0].y);
+          for (let i = 1; i < points.length; i++) {
+            ctx.lineTo(points[i].x, points[i].y);
+          }
+          ctx.stroke();
+          ctx.restore();
+
+          const prev = points[points.length - 2];
+          const tip = points[points.length - 1];
+          const angle = Math.atan2(tip.y - prev.y, tip.x - prev.x) - Math.PI / 2;
+          drawBug(tip.x, tip.y, angle, time, palette);
+
+          ctx.save();
+          ctx.shadowColor = palette.accent;
+          ctx.shadowBlur = 10;
+          ctx.fillStyle = palette.accent;
+          ctx.beginPath();
+          ctx.arc(mouse.x, mouse.y, CONFIG.dotRadius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        window.requestAnimationFrame(render);
+      }
+
+      window.requestAnimationFrame(render);
+    })();
+  </script>
+
+  <!-- Dark / Light Theme Toggle Controller -->
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'sunday-sec-theme';
+      var toggleBtn = document.getElementById('theme-toggle');
+      var metaTheme = document.querySelector('meta[name="theme-color"]');
+
+      function getCurrentTheme() {
+        var attr = document.documentElement.getAttribute('data-theme');
+        return attr === 'light' ? 'light' : 'dark';
+      }
+
+      function syncToggleUI(theme) {
+        if (!toggleBtn) return;
+        var isLight = theme === 'light';
+        var label = isLight ? 'Switch to dark mode' : 'Switch to light mode';
+        toggleBtn.setAttribute('aria-pressed', String(isLight));
+        toggleBtn.setAttribute('aria-label', label);
+        toggleBtn.setAttribute('title', label);
+        if (metaTheme) {
+          metaTheme.setAttribute('content', isLight ? '#f4f7f5' : '#070b10');
+        }
+      }
+
+      syncToggleUI(getCurrentTheme());
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var nextTheme = getCurrentTheme() === 'dark' ? 'light' : 'dark';
+          var root = document.documentElement;
+
+          root.classList.add('theme-transitioning');
+          root.setAttribute('data-theme', nextTheme);
+          syncToggleUI(nextTheme);
+
+          try {
+            localStorage.setItem(STORAGE_KEY, nextTheme);
+          } catch (e) {}
+
+          window.setTimeout(function () {
+            root.classList.remove('theme-transitioning');
+          }, 320);
+        });
       }
     })();
   </script>
