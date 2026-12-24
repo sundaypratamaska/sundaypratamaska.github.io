@@ -636,7 +636,7 @@
     }
 
     /* =========================================================================
-       DISCLOSURES (5 CLICKABLE CARDS: 3 TOP + 2 BOTTOM ON DESKTOP)
+       DISCLOSURES (6 CLICKABLE CARDS: 2 ROWS OF 3 ON DESKTOP)
        ========================================================================= */
     .disclosures-grid {
       display: grid;
@@ -650,12 +650,8 @@
         grid-template-columns: repeat(6, minmax(0, 1fr));
       }
 
-      .disclosures-grid > .f-card:nth-child(-n+3) {
+      .disclosures-grid > .f-card {
         grid-column: span 2;
-      }
-
-      .disclosures-grid > .f-card:nth-child(n+4) {
-        grid-column: span 3;
       }
     }
 
@@ -1128,6 +1124,23 @@
             </div>
             <p class="f-sum">
               Changing a user's credential did not invalidate previously issued session tokens on other devices, allowing a leaked or stolen token to remain valid for account data modification until natural expiry.
+            </p>
+          </div>
+          <div class="f-status">Responsibly Disclosed</div>
+        </a>
+
+        <a href="#" class="card f-card" aria-label="Self-Service Privilege Escalation via Sub-Account Permission Management write-up on Medium">
+          <div class="f-body">
+            <div class="f-head">
+              <span class="badge badge-high">HIGH</span>
+              <span class="cwe">CWE-269</span>
+            </div>
+            <div class="f-title-row">
+              <h3 class="f-title">Self-Service Privilege Escalation via Sub-Account Permission Management</h3>
+              <span class="card-arrow" aria-hidden="true">&nearr;</span>
+            </div>
+            <p class="f-sum">
+              A sub-account with restricted permissions could modify its own permission set through the client area's contact management UI, granting itself additional access beyond what was configured by the parent account—enabling unauthorized vertical privilege escalation.
             </p>
           </div>
           <div class="f-status">Responsibly Disclosed</div>
